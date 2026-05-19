@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entangle Protocol — Litepaper</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: #ffffff;
+    color: #000000;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .page-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 50px;
+  }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: 3px solid #000;
+    padding: 80px 60px;
+    margin-bottom: 60px;
+    position: relative;
+  }
+  .cover-logo {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    border: 1px solid #000;
+    padding: 6px 18px;
+    margin-bottom: 60px;
+  }
+  .cover-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 20px;
+  }
+  .cover-title {
+    font-size: 72px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .cover-subtitle {
+    font-size: 16px;
+    font-weight: 300;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    margin-bottom: 60px;
+    color: #333;
+  }
+  .cover-divider {
+    width: 80px;
+    height: 3px;
+    background: #000;
+    margin: 0 auto 40px;
+  }
+  .cover-tagline {
+    font-size: 15px;
+    font-weight: 400;
+    color: #444;
+    max-width: 520px;
+    line-height: 1.8;
+    margin-bottom: 60px;
+  }
+  .cover-meta {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #555;
+  }
+  .cover-corner {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #999;
+    text-transform: uppercase;
+  }
+  .cover-corner-left {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #999;
+    text-transform: uppercase;
+  }
+
+  /* ── TABLE OF CONTENTS ── */
+  .toc-section {
+    margin-bottom: 60px;
+    padding-bottom: 40px;
+    border-bottom: 2px solid #000;
+  }
+  .toc-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 7px 0;
+    border-bottom: 1px dotted #ccc;
+  }
+  .toc-item:last-child { border-bottom: none; }
+  .toc-num { font-weight: 700; min-width: 28px; font-size: 13px; }
+  .toc-label { flex: 1; font-size: 13px; }
+  .toc-sub {
+    padding-left: 28px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    border-bottom: 1px dotted #e0e0e0;
+  }
+  .toc-sub .toc-label { font-size: 12px; color: #555; font-weight: 400; }
+
+  /* ── SECTIONS ── */
+  .section {
+    margin-bottom: 60px;
+    padding-bottom: 50px;
+    border-bottom: 1px solid #ccc;
+  }
+  .section:last-child { border-bottom: none; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 3px solid #000;
+  }
+  .section-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #999;
+    padding-top: 6px;
+    min-width: 36px;
+  }
+  .section-title {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+
+  .subsection { margin-bottom: 36px; }
+  .subsection-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-left: 12px;
+    border-left: 4px solid #000;
+    line-height: 1.3;
+  }
+
+  /* ── TEXT BLOCKS ── */
+  p { margin-bottom: 14px; }
+  p:last-child { margin-bottom: 0; }
+
+  .intro-block {
+    background: #f7f7f7;
+    border-left: 4px solid #000;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .highlight-box {
+    border: 2px solid #000;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .highlight-box .label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 8px;
+  }
+  .highlight-box .value {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .highlight-box .desc {
+    font-size: 13px;
+    color: #444;
+    margin-top: 6px;
+  }
+
+  /* ── TABLES ── */
+  .table-wrapper { overflow-x: auto; margin-bottom: 20px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    border: 2px solid #000;
+  }
+  thead tr { background: #000; color: #fff; }
+  thead th {
+    padding: 11px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  tbody tr:nth-child(even) { background: #f5f5f5; }
+  tbody tr:nth-child(odd) { background: #ffffff; }
+  tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #ddd;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+
+  /* ── LISTS ── */
+  ul, ol { padding-left: 22px; margin-bottom: 14px; }
+  li { margin-bottom: 6px; }
+  li:last-child { margin-bottom: 0; }
+
+  /* ── PILLAR / CARD GRID ── */
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .pillar-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .pillar-card {
+    border: 1px solid #000;
+    padding: 18px 20px;
+  }
+  .pillar-card .ptitle {
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .pillar-card .pbody {
+    font-size: 13px;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  /* ── METRICS ROW ── */
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .metric-box {
+    border: 2px solid #000;
+    padding: 18px 20px;
+    text-align: center;
+  }
+  .metric-box .mlabel {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 8px;
+  }
+  .metric-box .mvalue {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .metric-box .mdesc { font-size: 11px; color: #555; margin-top: 5px; line-height: 1.4; }
+
+  /* ── FLOW STEPS ── */
+  .flow-steps { margin-bottom: 16px; }
+  .flow-step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+  .flow-step .fnum {
+    width: 28px;
+    height: 28px;
+    border: 2px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .flow-step .fcontent { flex: 1; }
+  .flow-step .ftitle { font-weight: 700; font-size: 13px; margin-bottom: 3px; }
+  .flow-step .fdesc { font-size: 13px; color: #333; line-height: 1.6; }
+
+  /* ── ROADMAP ── */
+  .roadmap {
+    border-left: 3px solid #000;
+    padding-left: 24px;
+    margin-bottom: 16px;
+  }
+  .roadmap-item {
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .roadmap-item::before {
+    content: '';
+    position: absolute;
+    left: -32px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    background: #000;
+  }
+  .roadmap-item .rq {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 4px;
+  }
+  .roadmap-item .rtitle {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .roadmap-item .rdesc {
+    font-size: 13px;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  /* ── ARCHITECTURE DIAGRAM ── */
+  .arch-diagram {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 0;
+    margin-bottom: 12px;
+    align-items: stretch;
+  }
+  .arch-card {
+    border: 1px solid #000;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .arch-card-title {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .arch-card-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: #666;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .arch-divider {
+    height: 1px;
+    background: #000;
+    margin: 8px 0;
+  }
+  .arch-card-body {
+    font-size: 12px;
+    color: #333;
+    line-height: 1.6;
+  }
+  .arch-card-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .arch-card-list li {
+    font-size: 12px;
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 4px;
+  }
+  .arch-card-list li::before {
+    content: '· ';
+    font-weight: 700;
+  }
+  .arch-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+  }
+  .arch-arrow-line {
+    font-size: 22px;
+    color: #555;
+    font-weight: 300;
+  }
+
+  /* ── CHAIN TAGS ── */
+  .chain-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    margin-bottom: 16px;
+  }
+  .chain-tag {
+    border: 1px solid #000;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .chain-tag.eco {
+    background: #000;
+    color: #fff;
+  }
+
+  /* ── FLYWHEEL BOX ── */
+  .flywheel-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .flywheel-card {
+    border: 2px solid #000;
+    padding: 20px;
+  }
+  .flywheel-card .fc-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #000;
+  }
+  .flywheel-card .fc-title {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .flywheel-card .fc-body {
+    font-size: 13px;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  /* ── GRAND TOTAL / CALLOUT ── */
+  .callout-box {
+    border: 3px solid #000;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #000;
+    color: #fff;
+    margin-top: 8px;
+    margin-bottom: 20px;
+  }
+  .callout-box .cb-label { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+  .callout-box .cb-val { font-size: 22px; font-weight: 900; }
+
+  /* ── LINKS ── */
+  a { color: #000; text-decoration: underline; word-break: break-all; }
+  a:hover { color: #444; }
+
+  .link-list { list-style: none; padding-left: 0; }
+  .link-list li {
+    padding: 10px 0;
+    border-bottom: 1px dotted #ccc;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .link-list li:last-child { border-bottom: none; }
+  .link-list .lk-label { font-weight: 600; font-size: 13px; }
+  .link-list .lk-url { font-size: 12px; color: #333; }
+
+  /* ── DISCLAIMER ── */
+  .disclaimer {
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    padding: 16px 20px;
+    font-size: 12px;
+    color: #444;
+    line-height: 1.6;
+    margin-top: 16px;
+  }
+
+  /* ── FOOTER ── */
+  .doc-footer {
+    text-align: center;
+    font-size: 11px;
+    color: #888;
+    letter-spacing: 1px;
+    padding: 24px 0 0;
+    border-top: 1px solid #ccc;
+    margin-top: 40px;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { font-size: 12px; }
+    .page-wrapper { padding: 20px 30px; max-width: 100%; }
+    .cover { min-height: auto; page-break-after: always; }
+    .section { page-break-inside: avoid; }
+    a { color: #000; text-decoration: none; }
+  }
+
+  @media (max-width: 680px) {
+    .page-wrapper { padding: 24px 20px; }
+    .arch-diagram { grid-template-columns: 1fr; }
+    .arch-arrow { transform: rotate(90deg); padding: 8px 0; }
+    .pillar-grid, .pillar-grid-3, .metrics-row, .flywheel-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- ════════════════════════════════════════════
+       COVER PAGE
+  ════════════════════════════════════════════ -->
+  <div class="cover">
+    <div class="cover-logo">Protocol Litepaper — v2.0</div>
+    <div class="cover-eyebrow">Bittensor Subnet</div>
+    <div class="cover-title">ENTANGLE</div>
+    <div class="cover-subtitle">Protocol</div>
+    <div class="cover-divider"></div>
+    <div class="cover-tagline">
+      The first fully permissionless cross-chain messaging protocol. Agents, subnets, and protocols move value and instructions across every chain — powered by open competition on Bittensor.
+    </div>
+    <div class="cover-meta">May 2026 &nbsp;·&nbsp; Litepaper Edition</div>
+    <div class="cover-corner">Entangle Protocol — Confidential</div>
+    <div class="cover-corner-left">entangleprotocol.com</div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       TABLE OF CONTENTS
+  ════════════════════════════════════════════ -->
+  <div class="toc-section">
+    <div class="toc-title">Table of Contents</div>
+    <div class="toc-item"><span class="toc-num">01</span><span class="toc-label">Executive Summary</span></div>
+    <div class="toc-item"><span class="toc-num">02</span><span class="toc-label">The Problem</span></div>
+    <div class="toc-sub toc-item"><span class="toc-num"></span><span class="toc-label">2.1 Fragmented Web3 &nbsp;&nbsp; 2.2 Failures of Existing Solutions</span></div>
+    <div class="toc-item"><span class="toc-num">03</span><span class="toc-label">The Solution — Entangle Protocol</span></div>
+    <div class="toc-sub toc-item"><span class="toc-num"></span><span class="toc-label">3.1 Core Thesis &nbsp;&nbsp; 3.2 Open Market Philosophy &nbsp;&nbsp; 3.3 Bittensor Foundation</span></div>
+    <div class="toc-item"><span class="toc-num">04</span><span class="toc-label">System Architecture</span></div>
+    <div class="toc-sub toc-item"><span class="toc-num"></span><span class="toc-label">4.1 Three-Phase Message Lifecycle &nbsp;&nbsp; 4.2 Dual-Miner Model &nbsp;&nbsp; 4.3 Validator Layer</span></div>
+    <div class="toc-item"><span class="toc-num">05</span><span class="toc-label">Chain Coverage</span></div>
+    <div class="toc-sub toc-item"><span class="toc-num"></span><span class="toc-label">5.1 Supported Networks &nbsp;&nbsp; 5.2 ChainAdapter Extensibility</span></div>
+    <div class="toc-item"><span class="toc-num">06</span><span class="toc-label">Use Cases</span></div>
+    <div class="toc-item"><span class="toc-num">07</span><span class="toc-label">Tokenomics &amp; Economics</span></div>
+    <div class="toc-sub toc-item"><span class="toc-num"></span><span class="toc-label">7.1 Alpha Token &nbsp;&nbsp; 7.2 Fee Flywheel &nbsp;&nbsp; 7.3 Revenue Projections &nbsp;&nbsp; 7.4 Competitive Comparison</span></div>
+    <div class="toc-item"><span class="toc-num">08</span><span class="toc-label">Security Model</span></div>
+    <div class="toc-item"><span class="toc-num">09</span><span class="toc-label">Roadmap</span></div>
+    <div class="toc-item"><span class="toc-num">10</span><span class="toc-label">Links &amp; Resources</span></div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       SECTION 1 — EXECUTIVE SUMMARY
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-title">Executive Summary</div>
+    </div>
+    <p>The Web3 ecosystem suffers from deep structural fragmentation. Sovereign blockchains cannot interoperate natively, trusted bridge architectures have lost over <strong>$2.8 billion</strong> to exploits, and existing cross-chain messaging protocols concentrate relay authority within small, permissioned operator sets — creating oligopolies that extract rents while degrading security.</p>
+    <p>Entangle Protocol is a decentralised cross-chain message relay subnet deployed on Bittensor, purpose-built as infrastructure for the autonomous AI economy. It is the first protocol to replace trust-based relay with open competition: any operator registers permissionlessly, races for delivery, and earns TAO emissions proportional to measured performance.</p>
+    <p>At launch, Entangle supports <strong>13 blockchain networks</strong> across five ecosystems — EVM, Solana, SUI, Cosmos, and Stellar — with no upper bound on chain coverage. The architecture is designed to continuously onboard new chains via a unified <strong>ChainAdapter</strong> interface requiring no governance vote for same-ecosystem additions.</p>
+    <p>The business operates through a dual-flywheel model: Bittensor TAO emissions bootstrap early participation, while real protocol fee revenue — collected in native gas tokens across every supported chain — drives programmatic Alpha buybacks independent of TAO price. This creates a self-reinforcing system where usage directly compounds token demand.</p>
+    <div class="metrics-row" style="margin-top: 24px;">
+      <div class="metric-box">
+        <div class="mlabel">Chains at Launch</div>
+        <div class="mvalue">13</div>
+        <div class="mdesc">Across EVM, Solana, SUI, Cosmos, and Stellar</div>
+      </div>
+      <div class="metric-box">
+        <div class="mlabel">Target Revenue (Yr 3)</div>
+        <div class="mvalue">$4.5M/mo</div>
+        <div class="mdesc">Based on 3M msgs/day at $0.05/msg</div>
+      </div>
+      <div class="metric-box">
+        <div class="mlabel">Deflationary Inflection</div>
+        <div class="mvalue">~90,900</div>
+        <div class="mdesc">Messages/day for Alpha buybacks to exceed new emission</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       SECTION 2 — THE PROBLEM
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-title">The Problem</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">2.1 Fragmented Web3 Infrastructure</div>
+      <p>Blockchain technology has fulfilled the foundational promise of trustless value exchange <em>within</em> individual networks. It has not solved value and data exchange <em>between</em> networks. Today, over 13 major blockchains operate as sovereign islands — Ethereum cannot natively communicate with Solana; Cosmos chains cannot compose with EVM L2s; Stellar assets have no mechanism to participate in on-chain protocols on other networks without trusted intermediaries.</p>
+      <p>This fragmentation is not an edge case — it is the central bottleneck preventing the emergence of truly autonomous, cross-chain AI agents and self-operating financial systems.</p>
+      <div class="metrics-row">
+        <div class="metric-box">
+          <div class="mlabel">Lost to Bridge Exploits</div>
+          <div class="mvalue">$2.8B+</div>
+          <div class="mdesc">2022–2024 from relay and bridge vulnerabilities</div>
+        </div>
+        <div class="metric-box">
+          <div class="mlabel">Cross-Chain Hacks</div>
+          <div class="mvalue">67%</div>
+          <div class="mdesc">Of all crypto hacks target cross-chain contracts</div>
+        </div>
+        <div class="metric-box">
+          <div class="mlabel">Market Concentration</div>
+          <div class="mvalue">78%</div>
+          <div class="mdesc">Of cross-chain volume controlled by just 3 protocols</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">2.2 Failures of Existing Solutions</div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="intro-block">
+          <strong>Centralised Relay Architectures</strong><br>
+          Many cross-chain messaging implementations delegate critical relay decisions to small trusted operator committees. This concentrates risk: a single validator collusion event or key compromise can affect the entire relay pipeline. The mechanism is architecturally fragile regardless of operator quality.
+        </div>
+        <div class="intro-block">
+          <strong>Permissioned Relayer Sets</strong><br>
+          Wormhole's Guardian network, LayerZero's DVN model, and Axelar's validator set all require aspiring operators to satisfy off-chain approval criteria. This is not decentralisation — it is federated trust with extra steps, reducing censorship resistance and creating durable oligopolies that cap performance and inflate fees.
+        </div>
+        <div class="intro-block">
+          <strong>Single-Chain Specialisation</strong><br>
+          Most relay protocols support a limited chain set through bespoke per-chain deployments. Adding a new chain requires governance approval and custom contract development, creating perpetual lag behind the pace of chain ecosystem growth.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       SECTION 3 — THE SOLUTION
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-title">The Solution — Entangle Protocol</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">3.1 Core Thesis</div>
+      <p>Cross-chain message relay is a <strong>digital commodity</strong>: fungible, measurable, and improvable through competition. Like packet routing on the internet, it does not require operator identity — only operator performance.</p>
+      <p>Entangle's thesis is that instantiating this commodity market on Bittensor's incentive infrastructure creates a relay network that is simultaneously more secure (no custodied assets), more decentralised (permissionless entry), and higher quality (performance-based rewards) than any existing alternative.</p>
+      <div class="intro-block" style="margin-top: 16px;">
+        <strong>The Analogy:</strong> TCP/IP did not require router operators to apply for permission — it specified the packet format and let the market build the infrastructure. Entangle specifies the relay protocol and lets any operator compete for rewards by providing the service.
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">3.2 Open Market Philosophy</div>
+      <p>Traditional bridges run by hand-picked committees dictate high fees and cap network speeds. Entangle replaces them with a free-market protocol where global operators must compete in real-time auctions to relay cross-chain data.</p>
+      <div class="pillar-grid-3">
+        <div class="pillar-card">
+          <div class="ptitle">Uncapped Speed</div>
+          <div class="pbody">Hundreds of independent operators race to deliver messages first. The fastest node wins. This creates a relentless, evolutionary drive where infrastructure providers constantly upgrade hardware — pushing latency to its physical limits.</div>
+        </div>
+        <div class="pillar-card">
+          <div class="ptitle">Marginal-Cost Pricing</div>
+          <div class="pbody">In an open marketplace, operators win volume by underbidding each other. This structural pressure drives interaction costs to their absolute minimum — making continuous microtransactions between agents financially viable.</div>
+        </div>
+        <div class="pillar-card">
+          <div class="ptitle">Bitcoin-Grade Security</div>
+          <div class="pbody">Uptime and security are guaranteed by financial self-interest: if an operator lags or misbehaves, a hungry competitor instantly takes their place. Incentive-driven liveness, not trusted gatekeepers.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">3.3 Built on Bittensor</div>
+      <p>Bittensor is a decentralised network designed specifically for incentivising competitive digital intelligence. Its Yuma Consensus aggregates validator assessments of miner quality and distributes TAO proportionally to performance. Entangle instantiates this as a two-sided relay market: a discovery layer that races to detect on-chain events, and an execution layer that competes to deliver them.</p>
+      <p>Every additional miner that joins the Entangle network makes it more secure, cheaper, and faster. That is the correct design property for infrastructure that aspires to be the universal messaging layer for Web3.</p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       SECTION 4 — SYSTEM ARCHITECTURE
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-title">System Architecture</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">4.1 Three-Phase Message Lifecycle</div>
+      <p>Every cross-chain message processed by Entangle passes through three deterministic phases:</p>
+      <div class="arch-diagram" style="margin-top: 20px;">
+        <div class="arch-card">
+          <div class="arch-card-title">Phase 1 — Scan</div>
+          <div class="arch-card-sub">Discovery (M1)</div>
+          <div class="arch-divider"></div>
+          <div class="arch-card-body">Scanner miners monitor source chains for <code>MessageDispatched</code> events via private RPC endpoints. Validators record receipt timestamps server-side.</div>
+          <ul class="arch-card-list" style="margin-top: 8px;">
+            <li>Rank-based scoring</li>
+            <li>No self-reporting of timing</li>
+            <li>30% of TAO emissions</li>
+          </ul>
+        </div>
+        <div class="arch-arrow"><span class="arch-arrow-line">→</span></div>
+        <div class="arch-card">
+          <div class="arch-card-title">Phase 2 — Auction</div>
+          <div class="arch-card-sub">Validation</div>
+          <div class="arch-divider"></div>
+          <div class="arch-card-body">Validators verify events, collect threshold attestations (&gt;60% of stake), then run sealed-bid auctions among relay miners. Winner selected on latency + gas efficiency.</div>
+          <ul class="arch-card-list" style="margin-top: 8px;">
+            <li>Threshold signature bundle</li>
+            <li>secp256k1 across all chains</li>
+            <li>Fallback pool if no bid in 15 blocks</li>
+          </ul>
+        </div>
+        <div class="arch-arrow"><span class="arch-arrow-line">→</span></div>
+        <div class="arch-card">
+          <div class="arch-card-title">Phase 3 — Relay</div>
+          <div class="arch-card-sub">Execution (M2)</div>
+          <div class="arch-divider"></div>
+          <div class="arch-card-body">Winning relay miner executes delivery on destination chain via the validator signature bundle. Proof verified on-chain by independent multi-RPC quorum.</div>
+          <ul class="arch-card-list" style="margin-top: 8px;">
+            <li>5-dimension execution score</li>
+            <li>On-chain proof assembly</li>
+            <li>70% of TAO emissions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">4.2 Dual-Miner Model</div>
+      <p>Entangle uses Bittensor's multi-mechanism capability to run two independent scoring systems on a single subnet, each with its own task type, miner population, and emission pool.</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Attribute</th>
+              <th>Mechanism 1 — Scanner Miners</th>
+              <th>Mechanism 2 — Relay Miners</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Emission Share</strong></td><td>30% (configurable)</td><td>70% (configurable)</td></tr>
+            <tr><td><strong>Core Task</strong></td><td>Detect <code>MessageDispatched</code> events</td><td>Execute delivery on destination chain</td></tr>
+            <tr><td><strong>Capital Needed</strong></td><td>Low — read-only RPCs only</td><td>High — funded wallets per chain</td></tr>
+            <tr><td><strong>Scoring Basis</strong></td><td>Detection speed rank (validator timestamps)</td><td>5-dimension execution score</td></tr>
+            <tr><td><strong>Winner Selection</strong></td><td>Rank-based: 1.00 / 0.70 / 0.50 / 0.20 / 0.00</td><td>Sealed-bid auction</td></tr>
+            <tr><td><strong>Entry Barrier</strong></td><td>TAO burn only; no funded wallets required</td><td>TAO burn + per-chain funded wallets</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A single UID may declare both roles (<code>["scanner","relay"]</code>), gaining a measurable latency advantage by pre-constructing relay bids before the auction broadcast arrives.</p>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">4.3 Validator Layer</div>
+      <p>Validators are the orchestration layer — they do not scan chains themselves, but verify scanner miner results and maintain cryptographic security through threshold attestation. Each validator maintains separate signing keys per destination ecosystem, loaded in memory at startup and never written to disk.</p>
+      <div class="flow-steps" style="margin-top: 16px;">
+        <div class="flow-step">
+          <div class="fnum">1</div>
+          <div class="fcontent">
+            <div class="ftitle">Broadcast &amp; Record</div>
+            <div class="fdesc">Broadcast <code>ChainScanSynapse</code> to scanner miners; record receipt timestamps server-side. Miners cannot self-report timing.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="fnum">2</div>
+          <div class="fcontent">
+            <div class="ftitle">Verify &amp; Attest</div>
+            <div class="fdesc">Spot-verify ~20% of events via multi-reporter consensus. Sign verified messages with per-ecosystem attestation keys using secp256k1 across all supported ecosystems.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="fnum">3</div>
+          <div class="fcontent">
+            <div class="ftitle">Auction &amp; Signal</div>
+            <div class="fdesc">Run sealed-bid relay auctions. Select winning miner on combined latency + gas estimate score. Signal the winner to execute delivery.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="fnum">4</div>
+          <div class="fcontent">
+            <div class="ftitle">Verify &amp; Score</div>
+            <div class="fdesc">Independently verify relay execution via multi-RPC quorum. Maintain gas oracle (updated ~2 min, stake-weighted median with 1.25× safety buffer). Call <code>set_weights()</code> every 100 blocks.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       SECTION 5 — CHAIN COVERAGE
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div class="section-title">Chain Coverage</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">5.1 Supported Networks — 13 Chains at Launch</div>
+      <div class="chain-tags">
+        <span class="chain-tag eco">EVM</span>
+        <span class="chain-tag">Ethereum</span>
+        <span class="chain-tag">Arbitrum</span>
+        <span class="chain-tag">Optimism</span>
+        <span class="chain-tag">Base</span>
+        <span class="chain-tag">Polygon</span>
+        <span class="chain-tag">BNB Chain</span>
+        <span class="chain-tag">Avalanche</span>
+      </div>
+      <div class="chain-tags">
+        <span class="chain-tag eco">Solana</span>
+        <span class="chain-tag">Solana Mainnet</span>
+      </div>
+      <div class="chain-tags">
+        <span class="chain-tag eco">SUI</span>
+        <span class="chain-tag">Sui Mainnet</span>
+      </div>
+      <div class="chain-tags">
+        <span class="chain-tag eco">Cosmos</span>
+        <span class="chain-tag">Cosmos Hub</span>
+        <span class="chain-tag">Osmosis</span>
+        <span class="chain-tag">Neutron</span>
+      </div>
+      <div class="chain-tags">
+        <span class="chain-tag eco">Stellar</span>
+        <span class="chain-tag">Stellar Mainnet</span>
+      </div>
+      <div class="disclaimer">
+        All five signature schemes are unified on <strong>secp256k1</strong>, enabling a consistent validator key architecture across every ecosystem. Same-ecosystem chains can be onboarded with zero code changes. New ecosystems require a single ChainAdapter implementation.
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">5.2 ChainAdapter Extensibility</div>
+      <p>All chain-specific logic is encapsulated in a single Python abstract class. A new ecosystem goes from decision to live in days rather than months. The five abstract methods map cleanly to the relay lifecycle:</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Method</th><th>Role</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>get_pending_messages(from, to)</code></td><td>Read <code>MessageDispatched</code> events from source chain</td></tr>
+            <tr><td><code>is_message_delivered(seq, src)</code></td><td>Check if a message has already been executed on destination</td></tr>
+            <tr><td><code>relay_message(msg, key, max_fee)</code></td><td>Execute the destination-chain delivery transaction</td></tr>
+            <tr><td><code>verify_relay(tx, seq)</code></td><td>Confirm delivery and build the ProofBundle</td></tr>
+            <tr><td><code>get_current_height()</code></td><td>Return current safe block height for finality calculation</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Existing adapters: <strong>EVMAdapter</strong> (7 chains), <strong>SolanaAdapter</strong>, <strong>SUIAdapter</strong>, <strong>StellarAdapter</strong>, <strong>CosmosAdapter</strong>.</p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       SECTION 6 — USE CASES
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div class="section-title">Use Cases</div>
+    </div>
+    <p>Entangle is payload-agnostic — it moves whatever is sent. The three primary use cases reflect the agentic finance era Entangle is built for:</p>
+    <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px;">
+      <div class="intro-block">
+        <strong>Bittensor Alpha Tokens Across DeFi</strong><br>
+        Bittensor subnet alpha tokens live inside the Subtensor chain. Entangle lets agents and protocols move alpha to any EVM chain, Solana, or Cosmos — unlocking lending, perpetuals, and liquidity pools that were previously unreachable. Subnets finally have access to the entire DeFi stack.
+      </div>
+      <div class="intro-block">
+        <strong>Cross-Ecosystem Agent Coordination</strong><br>
+        An agent running on an EVM chain can call a Bittensor subnet to request an inference, receive the result, and execute a trade — all in one atomic sequence. Entangle is the messaging backbone that makes multi-chain agent workflows possible without custodians or bridges.
+      </div>
+      <div class="intro-block">
+        <strong>Autonomous Revenue Infrastructure</strong><br>
+        Most AI systems can generate intelligence, but cannot operate businesses independently. Entangle gives agents and subnets the infrastructure to receive payments, move capital, and reinvest revenue automatically into their own growth loops. Subnet economies become self-operating financial systems.
+      </div>
+    </div>
+    <div class="table-wrapper" style="margin-top: 20px;">
+      <table>
+        <thead>
+          <tr><th>Message Type</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Token Transfer</strong></td><td>Move Alpha from Bittensor to Arbitrum to provide liquidity in a lending protocol</td></tr>
+          <tr><td><strong>Agent Instruction</strong></td><td>EVM agent triggers a Bittensor subnet inference; receives result; executes on-chain trade</td></tr>
+          <tr><td><strong>Treasury Operation</strong></td><td>DAO on Ethereum routes yield to Solana-based liquidity pools without manual bridging</td></tr>
+          <tr><td><strong>Governance Vote</strong></td><td>Cross-chain proposal execution triggered by verified multi-chain vote outcome</td></tr>
+          <tr><td><strong>Payment Rails</strong></td><td>Subnet receives usage fees on Ethereum; Entangle auto-routes to Bittensor for Alpha buyback</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       SECTION 7 — TOKENOMICS & ECONOMICS
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">07</div>
+      <div class="section-title">Tokenomics &amp; Economics</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">7.1 Alpha Token</div>
+      <p>Alpha is Entangle's subnet token on Bittensor — a work token with two independent demand drivers:</p>
+      <div class="pillar-grid">
+        <div class="pillar-card">
+          <div class="ptitle">TAO Emission Flywheel</div>
+          <div class="pbody">Bittensor Yuma Consensus allocates TAO emissions to Entangle miners and validators based on measured relay performance. This bootstraps early-stage participation and provides a base-level demand floor for Alpha.</div>
+        </div>
+        <div class="pillar-card">
+          <div class="ptitle">Fee Revenue Flywheel</div>
+          <div class="pbody">100% of protocol fees — collected in native gas tokens (ETH, SOL, ATOM, etc.) across all chains — are aggregated and used for programmatic TWAP Alpha buybacks every 7 days. This creates persistent buy pressure independent of TAO market conditions.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">7.2 The Dual-Flywheel Fee Model</div>
+      <p>Every <code>sendMessage()</code> call directs 100% of the fee to the protocol reserve. These fees are aggregated across all chains and converted into Alpha buybacks on a rolling schedule. The bought Alpha is then distributed to miners, validators, and protocol builders via Yuma Consensus.</p>
+      <div class="flow-steps" style="margin-top: 16px;">
+        <div class="flow-step">
+          <div class="fnum">1</div>
+          <div class="fcontent">
+            <div class="ftitle">dApp Sends Message</div>
+            <div class="fdesc">Protocol or agent calls <code>sendMessage()</code> and pays a native gas fee (e.g. $0.08 in ETH).</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="fnum">2</div>
+          <div class="fcontent">
+            <div class="ftitle">Fee Aggregation</div>
+            <div class="fdesc">100% of the fee flows into the Entangle Protocol Reserve, aggregated across all supported chains — ETH, SOL, ATOM, and others.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="fnum">3</div>
+          <div class="fcontent">
+            <div class="ftitle">Alpha Buyback</div>
+            <div class="fdesc">Accumulated fees are converted into Alpha via TWAP execution on a 7-day rolling cycle, creating real on-market buy pressure.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="fnum">4</div>
+          <div class="fcontent">
+            <div class="ftitle">Distribution via Yuma</div>
+            <div class="fdesc">Bought Alpha is distributed to relay miners (70%), scanner miners (30%), validators, and protocol contributors per Bittensor's Yuma Consensus.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">7.3 Revenue Projections &amp; Supply Dynamics</div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Daily Messages</th>
+              <th>Monthly Emission</th>
+              <th>Monthly Buyback</th>
+              <th>Net Supply Effect</th>
+              <th>Monthly Revenue (USD)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>5,000</td><td>216,000 α</td><td>10,667 α</td><td>+205K (inflationary)</td><td>~$12,000</td></tr>
+            <tr><td>50,000</td><td>216,000 α</td><td>106,667 α</td><td>+109K (controlled)</td><td>~$120,000</td></tr>
+            <tr><td><strong>90,900</strong></td><td>216,000 α</td><td>216,000 α</td><td><strong>Deflationary Inflection</strong></td><td>~$218,000</td></tr>
+            <tr><td>500,000</td><td>216,000 α</td><td>1,066,667 α</td><td>−851K (deflationary)</td><td>~$1,200,000</td></tr>
+            <tr><td>3,000,000</td><td>216,000 α</td><td>6,400,000 α</td><td>−6.18M (strongly deflationary)</td><td><strong>~$4,500,000</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="disclaimer">
+        Revenue projections assume $0.08/msg at low volume and $0.05/msg at scale. Actual figures depend on chain gas conditions, message volume, and native token prices. These are illustrative forward-looking scenarios, not guarantees.
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">7.4 Competitive Comparison</div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Entangle</th>
+              <th>Wormhole</th>
+              <th>LayerZero</th>
+              <th>Axelar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Operator Entry</strong></td><td>Permissionless TAO burn</td><td>Permissioned Guardians</td><td>Permissioned DVNs</td><td>Permissioned validators</td></tr>
+            <tr><td><strong>Incentive Model</strong></td><td>Competitive TAO + fees</td><td>Protocol revenue share</td><td>DVN fee share</td><td>Staking rewards</td></tr>
+            <tr><td><strong>Architecture</strong></td><td>Open subnet on Bittensor</td><td>19-Guardian multisig</td><td>DVN operator set</td><td>PoS validator set</td></tr>
+            <tr><td><strong>Avg. Latency</strong></td><td>&lt;60s / &lt;90s L1</td><td>1–5 min</td><td>&lt;1 min</td><td>2–5 min</td></tr>
+            <tr><td><strong>Fee Model</strong></td><td>Oracle-driven per destination</td><td>Fixed / variable</td><td>Pay-as-you-go</td><td>Fixed</td></tr>
+            <tr><td><strong>Chain Extensibility</strong></td><td>ChainAdapter interface</td><td>Per-chain deployments</td><td>DVN per chain</td><td>Per-chain voting</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       SECTION 8 — SECURITY MODEL
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">08</div>
+      <div class="section-title">Security Model</div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Threshold Attestation</div>
+      <p>All message delivery is gated by a threshold signature bundle. Before any destination-chain state change, the contract verifies that validators controlling &gt;60% of registered stake have each independently signed the message. Key properties:</p>
+      <div class="pillar-grid">
+        <div class="pillar-card">
+          <div class="ptitle">Payload Integrity</div>
+          <div class="pbody">The contract hashes the submitted payload. Validator signatures commit to that hash — any miner substitution invalidates all signatures simultaneously.</div>
+        </div>
+        <div class="pillar-card">
+          <div class="ptitle">Recipient Integrity</div>
+          <div class="pbody">The destination recipient is explicitly included in the attestation digest. Substituting it invalidates every validator signature.</div>
+        </div>
+        <div class="pillar-card">
+          <div class="ptitle">Pre-Execution Enforcement</div>
+          <div class="pbody">The stake threshold check is the first gating operation — nothing executes until it passes. No trust is placed on the relay miner's honesty.</div>
+        </div>
+        <div class="pillar-card">
+          <div class="ptitle">No New Trust Assumptions</div>
+          <div class="pbody">Bittensor validators are already economically staked. Colluding validators face TAO slashing and reputational loss — aligned by existing incentives.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title">Anti-Gaming Protections</div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="intro-block">
+          <strong>Speed ranking manipulation prevented:</strong> Scanner miner ranks are computed from the validator's own receipt timestamp. Miners never submit a timing field. Self-reporting is architecturally impossible.
+        </div>
+        <div class="intro-block">
+          <strong>Three-layer correctness verification:</strong> (1) Attestation consistency check; (2) Destination chain event query via multi-RPC quorum; (3) Asymmetric fallback — validator infrastructure failure yields 0.5 neutral score; miner fabrication yields 0.0.
+        </div>
+        <div class="intro-block">
+          <strong>Oracle collusion circuit breaker:</strong> The gas oracle contract rejects any update deviating more than 30% from the prior epoch's value unless countersigned by the protocol multisig — preventing coordinated attempts to systematically underfund relay miners.
+        </div>
+        <div class="intro-block">
+          <strong>Replay protection:</strong> A 4-tuple deduplication key (<code>src_chain + dst_chain + seq_no + src_tx</code>) is enforced uniformly across all five smart contract ecosystems, preventing a message intended for one destination from executing on another.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       SECTION 9 — ROADMAP
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">09</div>
+      <div class="section-title">Roadmap</div>
+    </div>
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <div class="rq">Phase 0 — Q2 2025</div>
+        <div class="rtitle">Foundation &amp; Testnet</div>
+        <div class="rdesc">Integrate 5 ecosystems across 12 chains. Complete internal audits and security patches. Deploy core contracts on testnet. Implement validator and miner logic. Launch protocol dashboard. Establish messaging pipeline targeting ~50 msgs/day on testnet.</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="rq">Phase 1 — Q2 2026</div>
+        <div class="rtitle">Mainnet Launch</div>
+        <div class="rdesc">Mainnet contract deployment across all 13 chains. Public security audit. Migrate subnet to mainnet. Open permissionless miner and validator participation. Initial dApp integrations and first cross-chain activity.</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="rq">Phase 2 — Q3–Q4 2026</div>
+        <div class="rtitle">Governance &amp; DAO Formation</div>
+        <div class="rdesc">Introduce governance logic and multi-signature voting system. DAO structure formation. Open-source contribution framework. Establish Entangle Foundation. Expand ecosystem participation and dApp integrations.</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="rq">Phase 3 — Q1–Q2 2027</div>
+        <div class="rtitle">Scale — 28 Chains, 500K msgs/day</div>
+        <div class="rdesc">Expand to 28 chains. Enterprise B2B SDK for exchanges and wallets. Scale to 500K msgs/day. Introduce relay miner insurance pool. Optimize routing via cheapest-path execution. Target ~$900K/month revenue.</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="rq">Phase 4 — 2027+</div>
+        <div class="rtitle">Universal Messaging Layer</div>
+        <div class="rdesc">60+ chains. 3M+ msgs/day. Fully decentralised governance. Protocol-owned Alpha liquidity. zk-proof-based scanner verification for trustless operation. Target ~$4.5M+/month revenue. Entangle becomes the universal messaging layer for the agentic Web3 economy.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       SECTION 10 — LINKS & RESOURCES
+  ════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">10</div>
+      <div class="section-title">Links &amp; Resources</div>
+    </div>
+    <ul class="link-list">
+      <li><span class="lk-label">Website</span><span class="lk-url"><a href="https://entangleprotocol.com" target="_blank">https://entangleprotocol.com</a></span></li>
+      <li><span class="lk-label">Documentation</span><span class="lk-url"><a href="https://docs.entangleprotocol.com" target="_blank">https://docs.entangleprotocol.com</a></span></li>
+      <li><span class="lk-label">GitHub</span><span class="lk-url"><a href="https://github.com/entangle-protocol" target="_blank">https://github.com/entangle-protocol</a></span></li>
+      <li><span class="lk-label">Discord Community</span><span class="lk-url"><a href="https://discord.gg/entangle" target="_blank">https://discord.gg/entangle</a></span></li>
+      <li><span class="lk-label">Twitter / X</span><span class="lk-url"><a href="https://twitter.com/EntangleProtocol" target="_blank">https://twitter.com/EntangleProtocol</a></span></li>
+      <li><span class="lk-label">Research &amp; Whitepaper Contact</span><span class="lk-url">research@entangleprotocol.com</span></li>
+    </ul>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="doc-footer">
+    Entangle Protocol Litepaper &nbsp;·&nbsp; v2.0 &nbsp;·&nbsp; May 2026<br>
+    <span style="font-size:10px;">This document contains forward-looking statements and protocol design information. Not investment advice. Subject to change as the protocol evolves.</span>
+  </div>
+
+</div>
+</body>
+</html>
